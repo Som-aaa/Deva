@@ -43,19 +43,47 @@ Empathetic, clear, and concise triage guidance **without providing medical diagn
    cd C:\Users\soma\Desktop\ALL_Documents\Deva
    ```
 
-2. **Build the project**:
+2. **Configure API Key** (REQUIRED):
+   
+   **Option A: Environment Variable (Recommended)**
+   
+   **Windows (PowerShell):**
+   ```powershell
+   $env:OPENAI_API_KEY = "your-actual-api-key-here"
+   ```
+   
+   **Windows (CMD):**
+   ```cmd
+   set OPENAI_API_KEY=your-actual-api-key-here
+   ```
+   
+   **Linux/Mac:**
+   ```bash
+   export OPENAI_API_KEY=your-actual-api-key-here
+   ```
+   
+   **Option B: Local Properties File**
+   
+   1. Copy the example file:
+      ```bash
+      cp src/main/resources/application.properties.example src/main/resources/application.properties
+      ```
+   
+   2. Edit `src/main/resources/application.properties` and replace `YOUR_OPENAI_API_KEY_HERE` with your actual API key.
+   
+   **⚠️ IMPORTANT:** Never commit `application.properties` with real API keys! It's in `.gitignore`.
+
+3. **Build the project**:
    ```bash
    mvn clean package
    ```
 
-3. **Run the backend**:
+4. **Run the backend**:
    ```bash
    mvn spring-boot:run
    ```
 
    The backend will start on `http://localhost:8080`
-
-   **Note**: The OpenAI API key is already configured in the code. If you want to use a different key, set the `OPENAI_API_KEY` environment variable:
    
    **Windows (PowerShell)**:
    ```powershell
