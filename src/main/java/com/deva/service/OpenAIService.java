@@ -63,8 +63,8 @@ public class OpenAIService {
     }
 
     public String chatReply(String sessionId, String userMessage, Map<String, Object> geo) {
-        if (apiKey == null || apiKey.isBlank() || apiKey.contains("YOUR_OPENAI_API_KEY_HERE")) {
-            return "OpenAI API key not configured. Please set the OPENAI_API_KEY environment variable or configure it in application.properties. See SECURITY.md for instructions.";
+        if (apiKey == null || apiKey.isBlank()) {
+            return "OpenAI API key not configured. Please set the OPENAI_API_KEY environment variable. See SETUP.md for instructions.";
         }
 
         try {
